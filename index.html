@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>自転車マナー啓発</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <!-- <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script> -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+    </head>
+    <body>
+        <header class="header" id="header">
+            <div id="company-logo">
+                <img src="images/logo1.png" alt="neibo_logo" />
+            </div>
+            <div id="current-time"></div>
+        </header>
+
+        <!-- コントロールパネル -->
+        <div class="control-panel-overlay" id="controlPanelOverlay">
+            <div class="control-panel">
+                <button class="close-button" onclick="closeControlPanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3>操作メニュー</h3>
+                <div class="control-buttons">
+                    <button class="control-button stop" id="toggleButton" onclick="toggleApp()">
+                        <i class="fas fa-pause"></i>
+                        停止
+                    </button>
+                    <!-- <button class="control-button homepose" onclick="homePose()">
+                        <i class="fa fa-home" aria-hidden="true"></i>
+                        ホームへ戻す
+                    </button>
+                    <button class="control-button initpose" onclick="initPose()">
+                        <i class="fa-solid fa-location-dot"></i>
+                        現在地設定
+                    </button> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 起動確認ポップアップ -->
+        <div id="startupPopup" class="startup-popup">
+            <div class="startup-content">
+                <!-- <h2>現在地設定完了後に<br>開始してください。</h2> -->
+                <div class="button-container">
+                    <button id="startupBtn" class="start-button-common startup-button"><i class="fas fa-play"></i>開始</button>
+                    <!-- <button id="settingBtn" class="start-button-common setting-button"><i class="fas fa-cog"></i>設定</button> -->
+                </div>
+            </div>
+        </div>
+        <!-- ロボット選択ポップアップ -->
+        <div id="robotPopup" class="robot-popup">
+            <div class="robot-content">
+                <h2>ロボットを選択</h2>
+                <div class="input-group">
+                    <label for="robot-select">ロボット</label>
+                    <select id="robot-select" name="robot">
+                        <option value="">選択してください</option>
+                    </select>
+                </div>
+                <button id="select-btn" class="selectrobot-btn">選択</button>
+                <p id="message"></p>
+            </div>
+        </div>
+
+        <!-- ログインポップアップ -->
+        <div id="loginPopup" class="login-popup">
+            <div class="login-content">
+                <h2>ログイン</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">ユーザーID</label>
+                        <input id="username" required oninvalid="this.setCustomValidity('ユーザーIDを入力してください')" oninput="this.setCustomValidity('')" />
+                    </div>
+                    <div class="input-group password-group">
+                        <label for="password">パスワード</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" required />
+                            <span id="togglePassword" class="toggle-password">
+                                <i class="fa-solid fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn">ログイン</button>
+                </form>
+                <p id="loginmessage"></p>
+            </div>
+        </div>
+
+        <main id="mainContent">
+            <div class="background-circles">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+
+            <div class="content">
+                <div class="expo-section">
+                    <div class="expo-video">
+                        <img id="mainImage" src="images/1_nagara.png" alt="osaka_city" width="100%" />
+                        <video id="mainVideo" class="hidden" autoplay playsinline webkit-playsinline disablepictureinpicture></video>
+                        <img id="videoImage" class="video-image hidden" alt="osaka_city" />
+                    </div>
+                </div>
+
+                <div class="server-text-area">
+                    <div class="server-text" id="serverText"></div>
+                </div>
+            </div>
+        </main>
+        <script src="js/script.js" defer></script>
+        <!-- <script src="{{ url_for('static', filename='js/script.js') }}" defer></script> -->
+    </body>
+</html>
